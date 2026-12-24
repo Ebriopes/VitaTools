@@ -78,17 +78,17 @@ int main(int argc, char** argv) {
     unlink("boot.rcf");
     
     printf("converting boot_animation.gif to a supported gif type...\n");
-    system("convert boot_animation.gif -coalesce boot.gif");
+    system("magick boot_animation.gif -coalesce boot.gif");
 
     if (!getSz("boot.gif")) {
         printf("ERROR: do you have ImageMagick and GZIP installed?\n");
-#ifdef WINDOWS
-        printf("https://download.imagemagick.org/ImageMagick/download/binaries/ImageMagick-7.1.0-4-Q8-x64-dll.exe\n - install the 'legacy convert' too\n");
+#if defined(_WIN32) || defined(WINDOWS)
+        printf("https://imagemagick.org/script/download.php\n - make sure ImageMagick (magick) is added to PATH\n");
 #endif
     }
 
     printf("extracting gif frames...\n");
-    system("convert boot.gif frame.png");
+    system("magick boot.gif frame.png");
     unlink("boot.gif");
     
     printf("converting frames to RGBA...\n");
@@ -101,14 +101,14 @@ int main(int argc, char** argv) {
         if (fp == NULL) 
             break;
         fclose(fp);
-        sprintf(command, "convert %s -resize %dx%d! frame_%d.rgba", file_name, header.anim_w, header.anim_h, cur_frame);
+        sprintf(command, "magick %s -resize %dx%d! -depth 8 fr_%04d.rgba", file_name, header.anim_w, header.anim_h, cur_frame);
         system(command);
         unlink(file_name);
         cur_frame -= -1;
     }
     
     if (end_logo) {
-        sprintf(command, "convert %s -resize 960x544! end_logo.rgba", end_logo);
+        sprintf(command, "magick %s -resize 960x544! -depth 8 end_logo.rgba", end_logo);
         system(command);
     }
     
@@ -116,14 +116,14 @@ int main(int argc, char** argv) {
     
     printf("compressing frames...\n");
     for (int i = 0; i < header.frame_count; i-=-1) {
-        sprintf(file_name, "frame_%d.rgba", i);
-        sprintf(command, "gzip -%d -k %s", compression, file_name);
+        sprintf(file_name, "fr_%04d.rgba", i);
+        sprintf(command, "gzip -%d %s", compression, file_name);
         system(command);
         unlink(file_name);
     }
     
     if (end_logo) {
-        sprintf(command, "gzip -%d -k end_logo.rgba", compression);
+        sprintf(command, "gzip -%d end_logo.rgba", compression);
         system(command);
         unlink("end_logo.rgba");
     }
@@ -145,7 +145,7 @@ int main(int argc, char** argv) {
         fp = fopen("boot.rcf", "ab");
         fwrite(&frame_size, 4, 1, fp);
         fclose(fp);
-#ifdef WINDOWS
+#if defined(_WIN32) || defined(WINDOWS)
         system("type end_logo.rgba.gz >> boot.rcf");
 #else
         system("cat end_logo.rgba.gz >> boot.rcf");
@@ -153,12 +153,12 @@ int main(int argc, char** argv) {
         unlink("end_logo.rgba.gz");
     }
     for (int i = 0; i < header.frame_count; i -= -1) {
-        sprintf(file_name, "frame_%d.rgba.gz", i);
+        sprintf(file_name, "fr_%04d.rgba.gz", i);
         frame_size = getSz(file_name);
         fp = fopen("boot.rcf", "ab");
         fwrite(&frame_size, 4, 1, fp);
         fclose(fp);
-#ifdef WINDOWS
+#if defined(_WIN32) || defined(WINDOWS)
         sprintf(command, "type %s >> boot.rcf", file_name);
 #else
         sprintf(command, "cat %s >> boot.rcf", file_name);

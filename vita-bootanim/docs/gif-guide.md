@@ -29,7 +29,7 @@ Guidelines to ensure your animation loads reliably and plays smoothly on PS Vita
    ```powershell
    mkanim.exe -width 640 -height 368 -cache_fb -wipe_cache -priority 1 -compression 6
    ```
-   Add `-loop` to repeat until boot finishes. Raise `-priority` (e.g., `4` or `16`) for safer boot behavior. Settings can also be adjusted later in **Settings → Theme & Background → Boot Animation**.
+   Add `-loop` to repeat until boot finishes. Raise `-priority` (e.g., `4` or `16`) for safer boot behavior. See **[`mkanim` Arguments Reference](mkanim-options.md)** for full details on `-cache_fb`, `-wipe_cache`, `-wait_vblank`, `-swap_fb`, and `-sram`.
 
 ---
 

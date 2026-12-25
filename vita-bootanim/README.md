@@ -35,6 +35,7 @@ Boot animation plugin for PS Vita / PS TV (enso 3.60–3.73), plus the PC tool (
 
 ## Documentation
 
+- **[`mkanim` Arguments Reference](docs/mkanim-options.md)** — detailed explanation of `-cache_fb`, `-wipe_cache`, `-wait_vblank`, `-swap_fb`, `-sram`, `-priority`, `-compression`, and recommended presets.
 - **[GIF Guide & Video Conversion](docs/gif-guide.md)** — frame limits, supported resolutions, smoothness tuning, and links to the conversion scripts.
 - **[Conversion Scripts (`scripts/`)](scripts/)** — ready-to-use `convert-video.ps1` (Windows) and `convert-video.sh` (Linux/macOS) scripts.
 - **[Building from Source & Changes](docs/building.md)** — compiling `mkanim` on Windows/Linux/macOS and recent changes in `source/pc/mkanim.c`.
